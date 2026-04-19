@@ -1,0 +1,91 @@
+{
+  "name": "vscode-pdf-viewer",
+  "displayName": "PDF Viewer",
+  "description": "A lightweight, high-performance PDF viewer for VS Code.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.112.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscode-pdf-viewer.zoomIn",
+        "title": "PDF: Zoom In"
+      },
+      {
+        "command": "vscode-pdf-viewer.zoomOut",
+        "title": "PDF: Zoom Out"
+      },
+      {
+        "command": "vscode-pdf-viewer.zoomReset",
+        "title": "PDF: Reset Zoom"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "vscode-pdf-viewer.zoomIn",
+        "key": "ctrl+=",
+        "mac": "cmd+=",
+        "when": "activeCustomEditorId == 'vscode-pdf-viewer.pdf'"
+      },
+      {
+        "command": "vscode-pdf-viewer.zoomOut",
+        "key": "ctrl+-",
+        "mac": "cmd+-",
+        "when": "activeCustomEditorId == 'vscode-pdf-viewer.pdf'"
+      },
+      {
+        "command": "vscode-pdf-viewer.zoomReset",
+        "key": "ctrl+0",
+        "mac": "cmd+0",
+        "when": "activeCustomEditorId == 'vscode-pdf-viewer.pdf'"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "vscode-pdf-viewer.pdf",
+        "displayName": "PDF Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.pdf"
+          }
+        ],
+        "priority": "default"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.112.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.27.3",
+    "eslint": "^9.39.3",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^4.10.38"
+  }
+}

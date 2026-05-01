@@ -208,7 +208,13 @@ export class PdfEditorProvider implements vscode.CustomReadonlyEditorProvider {
   <script nonce="${nonce}" type="module">
     import * as pdfjsLib from '${pdfJsUri}';
 
-    pdfjsLib.GlobalWorkerOptions.workerSrc = '${workerUri}';
+    // PDF.js worker must be loaded as a same-origin blob: URL. The webview
+    // page lives at vscode-webview://… while asWebviewUri() rewrites resources
+    // to https://…vscode-cdn.net/…, and browsers block cross-origin Worker
+    // construction — pdf.js silently falls back to running the worker on the
+    // main thread, taking ~30s to parse a typical PDF.
+    const workerBlob = await (await fetch('${workerUri}')).blob();
+    pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(workerBlob);
 
     const vscodeApi = acquireVsCodeApi();
 
